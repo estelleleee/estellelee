@@ -64,6 +64,24 @@ body {
   display: none;
 }
 
+.intro-hint {
+  position: absolute;
+  top: calc(50% + 2.4em);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0.7;
+  transition: opacity 320ms ease;
+}
+
+.intro-screen.is-typing .intro-hint,
+.intro-screen.is-hidden .intro-hint {
+  opacity: 0;
+}
+
 .intro-name {
   display: inline-flex;
   align-items: baseline;

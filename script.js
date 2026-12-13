@@ -30,6 +30,37 @@
 
   var perChar = DURATION / NAME.length;
   var i = 0;
+  var started = false;
+
+  // Browsers block sound until the visitor clicks or taps. Ask for one click
+  // first, so the opening can be heard. If nobody clicks, start anyway after a
+  // short pause, without sound.
+  var hint = document.createElement("span");
+  hint.className = "intro-hint";
+  hint.textContent = "click to begin";
+  intro.appendChild(hint);
+
+  function start() {
+    if (started) return;
+    started = true;
+    intro.classList.add("is-typing");
+    requestAnimationFrame(function () {
+      window.setTimeout(step, perChar);
+    });
+  }
+
+  function begin() {
+    window.removeEventListener("pointerdown", begin);
+    window.removeEventListener("keydown", begin);
+    window.removeEventListener("touchstart", begin);
+    window.clearTimeout(autoTimer);
+    start();
+  }
+
+  window.addEventListener("pointerdown", begin);
+  window.addEventListener("keydown", begin);
+  window.addEventListener("touchstart", begin);
+  var autoTimer = window.setTimeout(begin, 3000);
 
   function step() {
     i += 1;
@@ -44,10 +75,6 @@
       window.setTimeout(reveal, HOLD);
     }
   }
-
-  requestAnimationFrame(function () {
-    window.setTimeout(step, perChar);
-  });
 })();
 
 // Keep the footer year current.

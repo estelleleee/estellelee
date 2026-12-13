@@ -2,6 +2,8 @@
 
 a small site about attention, memory and the small choices design asks people to make.
 
+live at https://estelleleee.github.io/estelleleee/
+
 ## the pages
 
 - `index.html` about and what i am doing now
@@ -13,7 +15,10 @@ a small site about attention, memory and the small choices design asks people to
 
 - `styles.css` everything, one file
 - `script.js` the typed opening and the footer year
+- `sound.js` the typed clicks and the soft click on links
+- `projects.js` the filter and the slide-over project panel
 - `notes.js` turns a log entry into a postcard
+- `favicon.png` the little icon in the browser tab
 
 ## read it locally
 
