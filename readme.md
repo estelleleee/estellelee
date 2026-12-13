@@ -2,7 +2,7 @@
 
 personal portfolio site
 
-live at [(https://estelleleee.github.io/estelleleee/?f=3)](https://estelleleee.github.io/estellelee/)
+live at (https://estelleleee.github.io/estellelee/)
 
 ## the pages
 
