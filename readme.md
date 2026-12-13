@@ -2,7 +2,7 @@
 
 a small site about attention, memory and the small choices design asks people to make.
 
-live at https://estelleleee.github.io/estelleleee/
+live at (https://estelleleee.github.io/estelleleee/?f=3)
 
 ## the pages
 
