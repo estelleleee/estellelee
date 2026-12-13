@@ -1,8 +1,8 @@
 # estelle lee
 
-a small site about attention, memory and the small choices design asks people to make.
+personal portfolio site
 
-live at (https://estelleleee.github.io/estelleleee/?f=3)
+live at [(https://estelleleee.github.io/estelleleee/?f=3)](https://estelleleee.github.io/estellelee/)
 
 ## the pages
 
