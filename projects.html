@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>projects | estelle lee</title>
-  <meta name="description" content="projects by estelle lee: a published book, a cognitive ux/ui redesign, and think with lee." />
+  <meta name="description" content="projects by estelle lee: film and media, writing, and websites." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,6 +16,12 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+
+  <div class="intro-screen" id="introScreen" data-text="things i&rsquo;ve built">
+    <span class="intro-name">
+      <span id="typed"></span><span class="cursor" aria-hidden="true"></span>
+    </span>
+  </div>
 
   <header class="topbar">
     <a class="brand" href="index.html">estelle lee</a>
@@ -45,45 +51,72 @@
       </p>
     </div>
 
-    <ol class="list list--top">
-      <li>
-        <span class="num" aria-hidden="true">01</span>
-        <span class="item">
-          <a class="item-title" href="https://www.amazon.com/One-Told-Everything-Friendships-Relationships-ebook/dp/B0H8T7K9D6" target="_blank" rel="noopener">no one told me</a>
-          <span class="tag">(published book)</span>
-          <br />
-          a book that translates cognitive psychology for students: the mechanics of
-          attention, memory, and decision making, written in plain language for people it
-          was never usually written for. every dollar of net proceeds goes to youth
-          education through
-          <a href="https://saigonchildren.com/" target="_blank" rel="noopener">saigonchildren</a>,
-          and a copy lives in the ssis library.
-        </span>
+    <div class="filter" id="filter">
+      <button
+        class="filter-toggle"
+        type="button"
+        id="filterToggle"
+        aria-expanded="false"
+        aria-controls="filterBar"
+      >
+        <span class="filter-word">filter</span>
+        <span class="filter-current" id="filterCurrent">all</span>
+        <span class="filter-sign" aria-hidden="true">+</span>
+      </button>
+
+      <div class="filter-bar" id="filterBar">
+        <div class="filter-bar-inner">
+          <span class="filter-bar-label">show</span>
+          <ul class="filter-options" role="group" aria-label="Filter projects by kind">
+            <li>
+              <button class="filter-option is-active" type="button" data-filter="all" aria-pressed="true">all</button>
+            </li>
+            <li>
+              <button class="filter-option" type="button" data-filter="film" aria-pressed="false">film &amp; media</button>
+            </li>
+            <li>
+              <button class="filter-option" type="button" data-filter="writing" aria-pressed="false">writing</button>
+            </li>
+            <li>
+              <button class="filter-option" type="button" data-filter="website" aria-pressed="false">website</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <ol class="project-list" id="projectList">
+      <li class="project" data-category="writing">
+        <button class="project-open" type="button" data-project="book">
+          <span class="project-cat">writing</span>
+          <span class="item">
+            <span class="project-title">no one told me</span>
+            <span class="project-teaser">a book that translates cognitive psychology for students.</span>
+          </span>
+          <span class="project-plus" aria-hidden="true">+</span>
+        </button>
       </li>
 
-      <li>
-        <span class="num" aria-hidden="true">02</span>
-        <span class="item">
-          <a class="item-title" href="case-study.html">cognitive ux/ui redesign</a>
-          <span class="tag">(summer 2027)</span>
-          <br />
-          kv communication&rsquo;s website, audited and rebuilt around cognitive load
-          theory and hick&rsquo;s law: where attention and effort get spent for nothing,
-          and how the paths that matter get rebuilt around the way people read.
-          <br />
-          <a class="item-more" href="case-study.html">read full case study &rarr;</a>
-        </span>
+      <li class="project" data-category="website">
+        <button class="project-open" type="button" data-project="redesign">
+          <span class="project-cat">website</span>
+          <span class="item">
+            <span class="project-title">cognitive ux/ui redesign</span>
+            <span class="project-teaser">kv communication&rsquo;s site, rebuilt around how people read.</span>
+          </span>
+          <span class="project-plus" aria-hidden="true">+</span>
+        </button>
       </li>
 
-      <li>
-        <span class="num" aria-hidden="true">03</span>
-        <span class="item">
-          <a class="item-title" href="https://instagram.com/thinkwithlee" target="_blank" rel="noopener">think with lee</a>
-          <span class="tag">(essays and video)</span>
-          <br />
-          educational psychology in short form: biases broken down, study habits taken
-          apart, and the reasons we remember some things and lose everything else.
-        </span>
+      <li class="project" data-category="film">
+        <button class="project-open" type="button" data-project="think">
+          <span class="project-cat">film &amp; media</span>
+          <span class="item">
+            <span class="project-title">think with lee</span>
+            <span class="project-teaser">video, shorts and content on biases and study habits.</span>
+          </span>
+          <span class="project-plus" aria-hidden="true">+</span>
+        </button>
       </li>
     </ol>
 
@@ -95,6 +128,28 @@
     <span>ho chi minh city, vietnam</span>
   </footer>
 
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <aside
+    class="project-drawer"
+    id="projectDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+    aria-hidden="true"
+  >
+    <div class="drawer-head">
+      <p class="drawer-kicker" id="drawerKicker"></p>
+      <button class="drawer-close" type="button" id="drawerClose" aria-label="close this project">&times;</button>
+    </div>
+    <h2 class="drawer-title" id="drawerTitle"></h2>
+    <p class="drawer-tag" id="drawerTag"></p>
+    <div class="drawer-body" id="drawerBody"></div>
+    <p class="drawer-link-wrap"><a class="drawer-link" id="drawerLink" href="#"></a></p>
+  </aside>
+
+  <script src="sound.js"></script>
   <script src="script.js"></script>
+  <script src="projects.js"></script>
 </body>
 </html>

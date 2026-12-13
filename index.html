@@ -89,92 +89,13 @@
         <li>
           <span class="num" aria-hidden="true">03</span>
           <span class="now-text">
-            short essays and videos on biases and study habits. collected at
+            video, shorts and content on biases and study habits. collected at
             <a href="https://instagram.com/thinkwithlee" target="_blank" rel="noopener">think with lee</a>,
             and longer ones in
             <a href="notes.html">notes</a>.
           </span>
         </li>
       </ol>
-    </section>
-
-    <section class="section" id="drawer" aria-labelledby="drawer-heading">
-      <h2 class="section-heading" id="drawer-heading">the drawer</h2>
-
-      <div class="prose">
-        <p>
-          a drawer of postcards from people passing through. i leave a question, you
-          answer it, and your postcard goes on the pile with everyone else&rsquo;s. you
-          can rewrite it or take it back whenever you like. leave your name, or leave
-          nothing.
-        </p>
-      </div>
-
-      <form class="ask" id="guestForm" novalidate>
-        <p class="ask-label" aria-hidden="true">a question for you</p>
-        <p class="ask-prompt" id="askPrompt">
-          what is a small decision you made today without noticing that you made it?
-        </p>
-
-        <button type="button" class="ask-swap" id="askSwap">another question &rarr;</button>
-
-        <label class="field-label" for="answer">your answer</label>
-        <textarea
-          class="field"
-          id="answer"
-          name="answer"
-          rows="3"
-          maxlength="260"
-          placeholder="small is fine. one or two sentences."
-          required
-        ></textarea>
-
-        <fieldset class="choice">
-          <legend class="field-label">how should it be signed</legend>
-          <label>
-            <input type="radio" name="who" value="anon" checked />
-            anonymous
-          </label>
-          <label>
-            <input type="radio" name="who" value="named" />
-            with my name
-          </label>
-        </fieldset>
-
-        <input
-          class="field"
-          id="guestName"
-          name="guestName"
-          type="text"
-          maxlength="40"
-          placeholder="your name"
-          disabled
-        />
-
-        <label class="field-label" for="song">a song on repeat (optional)</label>
-        <input
-          class="field"
-          id="song"
-          name="song"
-          type="text"
-          maxlength="60"
-          placeholder="title and artist"
-        />
-
-        <div class="ask-actions">
-          <button type="submit" class="filing">file this card</button>
-          <p class="filed-msg" id="filedMsg" role="status"></p>
-        </div>
-      </form>
-
-      <div class="drawer-label" aria-hidden="true">postcards</div>
-
-      <div class="wall-head">
-        <span id="wallCount">0 cards filed</span>
-        <span>ho chi minh city</span>
-      </div>
-
-      <div class="cards" id="cards"></div>
     </section>
 
   </main>
@@ -185,8 +106,8 @@
     <span>ho chi minh city, vietnam</span>
   </footer>
 
+  <script src="sound.js"></script>
   <script src="script.js"></script>
-  <script src="guest.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2a54d6a0ba0e4ab3912d2b13e3363276"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

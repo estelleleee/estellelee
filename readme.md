@@ -4,7 +4,7 @@ a small site about attention, memory and the small choices design asks people to
 
 ## the pages
 
-- `index.html` about, what i am doing now, and the drawer, where visitors leave a postcard
+- `index.html` about and what i am doing now
 - `notes.html` short entries, each one opens as a postcard
 - `projects.html` the book, the cognitive ux/ui redesign, and think with lee
 - `case-study.html` a placeholder for one project written up properly
@@ -14,7 +14,6 @@ a small site about attention, memory and the small choices design asks people to
 - `styles.css` everything, one file
 - `script.js` the typed opening and the footer year
 - `notes.js` turns a log entry into a postcard
-- `guest.js` the drawer form, kept in the visitor's browser
 
 ## read it locally
 

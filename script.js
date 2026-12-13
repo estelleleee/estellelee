@@ -34,6 +34,10 @@
   function step() {
     i += 1;
     target.textContent = NAME.slice(0, i);
+    // one mechanical click per letter, on the same beat as the letter appears
+    if (window.siteSound) {
+      window.siteSound.play(NAME.charAt(i - 1) === " " ? "space" : "tick");
+    }
     if (i < NAME.length) {
       window.setTimeout(step, perChar);
     } else {
