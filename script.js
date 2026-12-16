@@ -45,14 +45,9 @@
   var i = 0;
   var started = false;
 
-  // Browsers block sound until the visitor clicks or taps. Ask for one click
-  // first, so the opening can be heard. If nobody clicks, start anyway after a
-  // short pause, without sound.
-  var hint = document.createElement("span");
-  hint.className = "intro-hint";
-  hint.textContent = "click to begin";
-  intro.appendChild(hint);
-
+  // Browsers block sound until the visitor clicks or taps. The first click
+  // starts the typing and lets the opening be heard. If nobody clicks, start
+  // anyway after a short pause, without sound.
   function start() {
     if (started || revealed) return;
     started = true;
