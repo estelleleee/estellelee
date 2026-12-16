@@ -99,94 +99,6 @@ body {
    Top bar
    --------------------------------------------------------------- */
 
-/* ---------------------------------------------------------------
-   Home hero — three photos, full screen, shrink on scroll
-   --------------------------------------------------------------- */
-
-.hero-wrap {
-  height: 142vh;
-  position: relative;
-}
-
-.hero {
-  position: sticky;
-  top: 0;
-  z-index: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  height: 100vh;
-  overflow: hidden;
-  background-color: #e9e7e2;
-}
-
-.hero-shot {
-  margin: 0;
-  height: 100%;
-  overflow: hidden;
-}
-
-.hero-shot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-shot--side img {
-  filter: grayscale(1) contrast(1.04);
-}
-
-.home-main {
-  position: relative;
-  z-index: 2;
-  margin-top: -42vh;
-  background-color: var(--paper);
-}
-
-body.home .topbar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  max-width: 1160px;
-  margin: 0 auto;
-  background-color: transparent;
-  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.4);
-  transition: background-color 260ms ease, text-shadow 260ms ease;
-}
-
-body.home .topbar .brand {
-  color: #ffffff;
-}
-
-body.home .topbar .nav a {
-  color: rgba(255, 255, 255, 0.78);
-}
-
-body.home .topbar .nav a:hover,
-body.home .topbar .nav a:focus-visible,
-body.home .topbar .nav a.is-active {
-  color: #ffffff;
-}
-
-body.home .topbar.is-solid {
-  background-color: var(--paper);
-  text-shadow: none;
-}
-
-body.home .topbar.is-solid .brand {
-  color: var(--ink);
-}
-
-body.home .topbar.is-solid .nav a {
-  color: var(--ink-soft);
-}
-
-body.home .topbar.is-solid .nav a:hover,
-body.home .topbar.is-solid .nav a:focus-visible,
-body.home .topbar.is-solid .nav a.is-active {
-  color: var(--ink);
-}
-
 .topbar {
   position: sticky;
   top: 0;
@@ -1109,14 +1021,6 @@ body.drawer-open {
   body {
     font-size: 1rem;
     line-height: 1.8;
-  }
-
-  .hero-wrap {
-    height: 134vh;
-  }
-
-  .home-main {
-    margin-top: -34vh;
   }
 
   .topbar {
