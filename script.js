@@ -14,7 +14,20 @@
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  var revealed = false;
+  var started = false;
+  var stepTimer = null;
+  var holdTimer = null;
+  var autoTimer = null;
+
   function reveal() {
+    if (revealed) return;
+    revealed = true;
+    window.clearTimeout(stepTimer);
+    window.clearTimeout(holdTimer);
+    window.clearTimeout(autoTimer);
+    window.removeEventListener("pointerdown", onPress);
+    window.removeEventListener("keydown", onPress);
     intro.classList.add("is-hidden");
     intro.setAttribute("aria-hidden", "true");
     window.setTimeout(function () {
@@ -41,28 +54,29 @@
   intro.appendChild(hint);
 
   function start() {
-    if (started) return;
+    if (started || revealed) return;
     started = true;
+    window.clearTimeout(autoTimer);
     intro.classList.add("is-typing");
     requestAnimationFrame(function () {
-      window.setTimeout(step, perChar);
+      stepTimer = window.setTimeout(step, perChar);
     });
   }
 
-  function begin() {
-    window.removeEventListener("pointerdown", begin);
-    window.removeEventListener("keydown", begin);
-    window.removeEventListener("touchstart", begin);
-    window.clearTimeout(autoTimer);
-    start();
+  // First press starts the typing (it also unlocks sound). A press while the
+  // name is typing skips the rest and shows the page right away.
+  function onPress() {
+    if (revealed) return;
+    if (!started) start();
+    else reveal();
   }
 
-  window.addEventListener("pointerdown", begin);
-  window.addEventListener("keydown", begin);
-  window.addEventListener("touchstart", begin);
-  var autoTimer = window.setTimeout(begin, 3000);
+  window.addEventListener("pointerdown", onPress);
+  window.addEventListener("keydown", onPress);
+  autoTimer = window.setTimeout(start, 3000);
 
   function step() {
+    if (revealed) return;
     i += 1;
     target.textContent = NAME.slice(0, i);
     // one mechanical click per letter, on the same beat as the letter appears
@@ -70,9 +84,9 @@
       window.siteSound.play(NAME.charAt(i - 1) === " " ? "space" : "tick");
     }
     if (i < NAME.length) {
-      window.setTimeout(step, perChar);
+      stepTimer = window.setTimeout(step, perChar);
     } else {
-      window.setTimeout(reveal, HOLD);
+      holdTimer = window.setTimeout(reveal, HOLD);
     }
   }
 })();
