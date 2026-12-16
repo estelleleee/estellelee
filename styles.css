@@ -264,6 +264,13 @@ a:focus-visible {
   letter-spacing: 0.02em;
 }
 
+.now-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+}
+
 .now {
   max-width: 72ch;
   margin: 26px 0 0;
@@ -981,6 +988,11 @@ body.drawer-open {
    --------------------------------------------------------------- */
 
 @media (max-width: 860px) {
+  .now-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(44px, 8vh, 64px);
+  }
+
   .note-card {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;

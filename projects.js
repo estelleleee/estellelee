@@ -8,8 +8,8 @@
       title: "no one told me",
       tag: "(published book)",
       body: [
-        "a book that translates cognitive psychology for students: the mechanics of attention, memory, and decision making, written in plain language for people it was never usually written for.",
-        "every dollar of net proceeds goes to youth education through saigonchildren, and a copy lives in the ssis library."
+        "this is a special book, not because i wrote it, but because it documents 15 years of my life. the book is merely a collection of scraps from a 6-year-old's picture diary to a 15-year-old's venting journal. i wrote psychology at a level for students to understand: the mechanics of attention, memory, and decision making, written in plain language.",
+        "100% of the proceeds are donated to saigonchildren to support youth education in vietnam and copies live in the ssis library."
       ],
       link: {
         href: "https://www.amazon.com/One-Told-Everything-Friendships-Relationships-ebook/dp/B0H8T7K9D6",
@@ -22,8 +22,8 @@
       title: "cognitive ux/ui redesign",
       tag: "(summer 2027)",
       body: [
-        "kv communication\u2019s website, audited and rebuilt around cognitive load theory and hick\u2019s law: where attention and effort get spent for nothing, and how the paths that matter get rebuilt around the way people read.",
-        "the finished piece will include the screen by screen teardown, the redesign, and what the changes did to how people moved through the site."
+        "over summer '27 i will be interning at kv communication to redesign their homepage.",
+        "i will be documenting the journey along the way and publishing a final case study including the screen-by-screen teardown, the redesign, and what the changes did to how people moved through the site."
       ],
       link: { href: "case-study.html", label: "read full case study \u2192", external: false }
     },
@@ -32,8 +32,7 @@
       title: "think with lee",
       tag: "(shorts and video)",
       body: [
-        "educational psychology in short form: biases broken down, study habits taken apart, and the reasons we remember some things and lose everything else.",
-        "video, shorts and content, collected in one place."
+        "educational psychology short videos on instagram. i realized i spend more attention on short-form videos than long ones, which led me to create my own account with one goal in mind: help individuals achieve their full potential in school."
       ],
       link: {
         href: "https://instagram.com/thinkwithlee",
