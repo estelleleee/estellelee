@@ -91,6 +91,36 @@
   }
 })();
 
+// Home hero photos: full screen at the top, then they get shorter as the
+// page scrolls, so the text below comes up under them.
+(function () {
+  var hero = document.getElementById("hero");
+  if (!hero) return;
+
+  var bar = document.querySelector(".topbar");
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight;
+    var scroll = window.scrollY || window.pageYOffset || 0;
+    var min = vh * (window.innerWidth <= 640 ? 0.66 : 0.58);
+    var h = Math.max(min, vh - scroll);
+    hero.style.height = h + "px";
+    if (bar) bar.classList.toggle("is-solid", scroll > vh - 90);
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  update();
+})();
+
 // Keep the footer year current.
 (function () {
   var year = document.getElementById("year");
